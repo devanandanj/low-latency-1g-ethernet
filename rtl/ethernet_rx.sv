@@ -9,12 +9,12 @@
  `default_nettype none
 
 module ethernet_rx (
-    input logic gmii_rx_clk,
-    input logic reset,
+    input wire logic gmii_rx_clk,
+    input wire logic reset,
 
-    input logic [7:0] gmii_rxd,    // data rxd
-    input logic       gmii_rx_dv,  // data valid
-    input logic       gmii_rx_er,  // phy saw line error
+    input wire logic [7:0] gmii_rxd,    // data rxd
+    input wire logic       gmii_rx_dv,  // data valid
+    input wire logic       gmii_rx_er,  // phy saw line error
 
     output logic [7:0] m_data,   // data out
     output logic       m_valid,

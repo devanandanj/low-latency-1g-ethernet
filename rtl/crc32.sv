@@ -9,8 +9,8 @@
 `default_nettype none
 
 module crc32 (
-    input  logic [ 7:0] data_in,
-    input  logic [31:0] crc_current,
+    input  wire logic [ 7:0] data_in,
+    input  wire logic [31:0] crc_current,
     output logic [31:0] crc_out
 );
 

@@ -9,27 +9,27 @@
 `default_nettype none
 
 module eth_stack (
-    input logic gmii_rx_clk,
-    input logic gtx_clk,
-    input logic rx_reset,   // synchronous to gmii_rx_clk
-    input logic tx_reset,   // synchronous to gtx_clk
+    input wire logic gmii_rx_clk,
+    input wire logic gtx_clk,
+    input wire logic rx_reset,   // synchronous to gmii_rx_clk
+    input wire logic tx_reset,   // synchronous to gtx_clk
 
-    input logic [47:0] cfg_mac,
-    input logic [31:0] cfg_ip,
-    input logic [15:0] cfg_port,
+    input wire logic [47:0] cfg_mac,
+    input wire logic [31:0] cfg_ip,
+    input wire logic [15:0] cfg_port,
 
-    input logic [7:0] gmii_rxd,
-    input logic       gmii_rx_dv,
-    input logic       gmii_rx_er,
+    input wire logic [7:0] gmii_rxd,
+    input wire logic       gmii_rx_dv,
+    input wire logic       gmii_rx_er,
 
     output logic [7:0] m_data,   // UDP payload
     output logic       m_valid,
     output logic       m_eof,
     output logic       m_bad,
 
-    input  logic [7:0] s_data,   // frame to send, without FCS
-    input  logic       s_valid,
-    input  logic       s_last,
+    input  wire logic [7:0] s_data,   // frame to send, without FCS
+    input  wire logic       s_valid,
+    input  wire logic       s_last,
     output logic       s_ready,
 
     output logic [7:0] gmii_txd,

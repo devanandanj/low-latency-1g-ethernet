@@ -10,15 +10,15 @@
 
 module ipv4_parser (
 
-    input logic gmii_rx_clk,
-    input logic reset,
+    input wire logic gmii_rx_clk,
+    input wire logic reset,
 
-    input logic [31:0] cfg_ip,
+    input wire logic [31:0] cfg_ip,
 
-    input logic [7:0] s_data,
-    input logic       s_valid,
-    input logic       s_eof,
-    input logic       s_bad,
+    input wire logic [7:0] s_data,
+    input wire logic       s_valid,
+    input wire logic       s_eof,
+    input wire logic       s_bad,
 
     output logic [7:0] m_data,
     output logic       m_valid,

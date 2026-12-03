@@ -9,12 +9,12 @@
 `default_nettype none
 
 module ethernet_tx (
-    input logic gtx_clk,
-    input logic reset,
+    input wire logic gtx_clk,
+    input wire logic reset,
 
-    input  logic [7:0] s_data,
-    input  logic       s_valid,
-    input  logic       s_last,
+    input  wire logic [7:0] s_data,
+    input  wire logic       s_valid,
+    input  wire logic       s_last,
     output logic       s_ready,
 
     output logic [7:0] gmii_txd,
