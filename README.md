@@ -38,7 +38,7 @@ GMII, 8-bit at 125 MHz. Top level: `rtl/eth_stack.sv`.
 
 ## Verification
 
-59 tests, 7 suites. Mutation-checked.
+59 tests, 7 suites.
 
 SystemVerilog, cocotb 1.9.2, Verilator 5.020.
 
@@ -47,9 +47,21 @@ pip install cocotb==1.9.2
 cd tb/eth_stack && make
 ```
 
+## Hardware
+
+Built inside [hardware-orderbook](https://github.com/devanandanj/hardware-orderbook). Both builds meet timing at 125 MHz.
+
+- **ZedBoard** (Zynq XC7Z020, Vivado): runs on the board. The ARM core feeds
+  frames in by DMA through an AXI-Stream to GMII adapter, so there is no PHY
+  in the path. A full NASDAQ trading day (SPY, 260,752 messages) replays with
+  every book snapshot matching the golden model. Frames with a bad FCS,
+  injected on the board, are flagged as in simulation.
+- **XUPV5** (Virtex-5 XC5VLX110T, ISE 14.7): wired to the board's
+  Ethernet PHY. Not run on the board yet.
+
 ## Limits
 
-- Not yet run on an FPGA or a real PHY. Meets timing at 125 MHz in ISE 14.7 on a Virtex-5 (XUPV5), built inside hardware-orderbook.
+- Not yet run with a real PHY (see Hardware).
 - Bad frames are flagged, not blocked.
 - No maximum-length or IP total length check.
 - VLAN-tagged frames are dropped.
